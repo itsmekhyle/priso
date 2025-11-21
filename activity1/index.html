@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Static App — Logo Left, Photo Center</title>
+  <style>
+    /* Simple reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+    /* Page layout */
+    .page{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:linear-gradient(180deg, #f7fafc 0%, #fff 100%);
+      gap:24px;
+      padding:24px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    /* Left area for logo */
+    .logo-wrap{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .logo{
+      width:72px;
+      height:72px;
+      object-fit:contain;
+      border-radius:8px;
+      background:#fff;
+      display:block;
+      box-shadow:0 2px 8px rgba(15,23,42,0.06);
+      padding:8px;
+    }
+
+    .brand{font-weight:700;font-size:18px;color:#0f172a}
+
+    /* Main content centers the photo */
+    main{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .photo-card{
+      width:min(900px, 92%);
+      height:min(560px, 60vh);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius:12px;
+      box-shadow:0 6px 24px rgba(2,6,23,0.06);
+      overflow:hidden;
+      border:1px solid rgba(15,23,42,0.04);
+      position:relative;
+    }
+
+    .photo{
+      max-width:100%;
+      max-height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* Controls (upload buttons) */
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .btn{
+      padding:8px 12px;
+      border-radius:8px;
+      border:1px solid rgba(15,23,42,0.06);
+      background:transparent;
+      cursor:pointer;
+    }
+
+    .small-note{font-size:13px;color:#475569}
+
+    /* Responsive: stack on small screens */
+    @media (max-width:640px){
+      header{flex-direction:column;align-items:flex-start}
+      .logo{width:56px;height:56px}
+      .photo-card{height:48vh}
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Static demo app: logo on the left, photo centered.
+    - Click the 'Choose logo' and 'Choose photo' buttons to load your own images (client-side only).
+    - To turn into a real site, replace the placeholder images or host these files on any static host (GitHub Pages, Netlify, Vercel).
+  -->
+  <div class="page">
+    <header>
+      <div class="logo-wrap">
+        <img id="logoImg" class="logo" src="wit.png" alt="Logo">
+        <div>
+          <div class="brand">Western Institute of Technology</div>
+          <div class="small-note">Lapaz Iloilo city<div>
+        </div>
+      </div>
+
+      
+    </header>
+
+    <main>
+      <div class="photo-card">
+        <img id="photoImg" class="photo" src="FB_IMG_1763727111696.jpg" alt="Centered photo">
+      </div>
+    </main>
+  </div>
+
+  
+  <footer style="text-align:center; padding:16px; font-size:18px; color:#0f172a; font-weight:600;">PRISAA 2025</footer>
+</body>
+</html>
